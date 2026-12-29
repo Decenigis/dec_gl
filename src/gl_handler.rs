@@ -96,8 +96,8 @@ impl GLHandler {
         unsafe {
             glfwSetInputMode(
                 self.glfw_window.get_glfw_window_mut().window_ptr(),
-                glfw::ffi::GLFW_CURSOR,
-                if enabled { glfw::ffi::GLFW_CURSOR_NORMAL }  else { glfw::ffi::GLFW_CURSOR_DISABLED }
+                glfw::ffi::CURSOR,
+                if enabled { glfw::ffi::CURSOR_NORMAL }  else { glfw::ffi::CURSOR_DISABLED }
             );
         }
     }
