@@ -28,7 +28,7 @@ impl Texture2D {
         let mut texture = Self::new_uninitialised();
         match texture.load(path, antialiased) {
             Ok(_) => {},
-            Err(e) => return Err(e),   
+            Err(e) => return Err(e),
         }
         Ok(texture)
     }
@@ -37,7 +37,7 @@ impl Texture2D {
         let mut texture = Self::new_uninitialised();
         match texture.load_from_raw_data(data, size, antialiased) {
             Ok(_) => {},
-            Err(e) => return Err(e),   
+            Err(e) => return Err(e),
         }
         Ok(texture)
     }
@@ -76,7 +76,7 @@ impl Texture2D {
         }
         self.bind();
 
-        unsafe { 
+        unsafe {
             gl::TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_WRAP_S, gl::REPEAT as i32);
             gl::TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_WRAP_T, gl::REPEAT as i32);
             if antialiased {
@@ -97,7 +97,7 @@ impl Texture2D {
                 gl::RGBA,
                 gl::UNSIGNED_BYTE,
                 data.as_ptr() as *const _,
-            ); 
+            );
         }
 
         self.size = ivec2(size.x, size.y);
@@ -106,22 +106,22 @@ impl Texture2D {
     }
 
     pub fn load_error_texture(&mut self) {
-        let error_image = RgbaImage::from_vec(2, 2, vec![0, 0, 0, 255, 255, 255, 0, 255, 0, 0, 0, 255, 255, 255, 0, 255]).unwrap();
+        let error_image = RgbaImage::from_vec(2, 2, vec![0, 0, 0, 255, 255, 0, 255, 255, 255, 0, 255, 255, 0, 0, 0, 255]).unwrap();
 
         self.load_from_raw_data( error_image.as_raw(), ivec2(error_image.width() as i32, error_image.height() as i32,), false).unwrap();
     }
 
     pub fn bind(&self) {
-        unsafe { 
+        unsafe {
             gl::ActiveTexture(gl::TEXTURE0);
-            gl::BindTexture(gl::TEXTURE_2D, self.id); 
+            gl::BindTexture(gl::TEXTURE_2D, self.id);
         }
     }
 
     pub fn bind_to_unit(&self, unit: u32) {
-        unsafe { 
+        unsafe {
             gl::ActiveTexture(gl::TEXTURE0 + unit);
-            gl::BindTexture(gl::TEXTURE_2D, self.id); 
+            gl::BindTexture(gl::TEXTURE_2D, self.id);
         }
     }
 }
