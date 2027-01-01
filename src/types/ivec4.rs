@@ -4,7 +4,7 @@ use impl_ops::*;
 use std::ops;
 use std::ops::{Index, IndexMut};
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct IVec4 {
     pub x: i32,
     pub y: i32,
